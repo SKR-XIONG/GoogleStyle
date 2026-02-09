@@ -1,0 +1,140 @@
+# ============================================================================
+# Google C++ 代码风格配置 (C++23 完整注释版)
+# 基于：https://google.github.io/styleguide/cppguide.html
+# Clang-Format 选项文档：https://clang.llvm.org/docs/ClangFormatStyleOptions.html
+# Clang-Format 版本要求：>= 18.0
+# ============================================================================
+
+## 1. 语言与标准配置
+Language: Cpp                       # 指定编程语言为 C++
+BasedOnStyle: Google                # 基于 Google 代码风格模板
+Standard: Latest                    # 使用最新标准，支持最新特性
+
+## 2. 基础缩进与制表符设置
+IndentWidth: 2                      # 缩进宽度为 2 个空格（Google核心规范）
+TabWidth: 4                         # 制表符宽度为 4 个空格（用于计算）
+UseTab: Never                       # 禁止使用 Tab 字符，只使用空格缩进
+
+## 3. 行长度与换行设置
+ColumnLimit: 80                     # 最大行长度限制为 80 字符（Google硬性规定）
+ContinuationIndentWidth: 4          # 续行缩进宽度为 4 个空格
+
+## 4. 对齐规则配置
+AlignConsecutiveAssignments: None   # 不对齐连续的赋值语句（Google风格）
+AlignConsecutiveDeclarations: None  # 不对齐连续的变量声明
+AlignOperands: Align                # 多行表达式时对齐操作数
+AlignAfterOpenBracket: Align        # 开括号后多行内容对齐
+AlignConsecutiveMacros: None        # 不对齐连续的宏定义
+AlignConsecutiveBitFields: None     # 不对齐连续的位域声明
+
+## 5. 花括号风格 (Google: Attach风格)
+BreakBeforeBraces: Custom           # 自定义花括号换行规则
+BraceWrapping:                      # 花括号换行详细设置
+  AfterClass: false                 # 类定义后花括号不换行
+  AfterStruct: false                # 结构体定义后花括号不换行
+  AfterEnum: false                  # 枚举定义后花括号不换行
+  AfterUnion: false                 # 联合体定义后花括号不换行
+  AfterFunction: false              # 函数定义后花括号不换行
+  AfterNamespace: false             # 命名空间后花括号不换行
+  AfterControlStatement: Never      # 控制语句后花括号绝不换行
+  AfterExternBlock: false           # extern 块后花括号不换行
+  BeforeCatch: false                # catch 前花括号不换行
+  BeforeElse: false                 # else 前花括号不换行
+  BeforeWhile: false                # while 前花括号不换行
+  IndentBraces: false               # 花括号本身不额外缩进
+  SplitEmptyRecord: false           # 空类/结构体花括号不拆分
+  SplitEmptyFunction: false         # 空函数花括号不拆分
+  SplitEmptyNamespace: false        # 空命名空间花括号不拆分
+
+## 6. 函数与模板格式化
+AllowShortFunctionsOnASingleLine: Inline  # 允许短函数单行：仅限内联/空函数
+AllowAllParametersOfDeclarationOnNextLine: false  # 函数声明参数不允许全放下一行
+AllowAllArgumentsOnNextLine: true         # 函数调用参数允许全放下一行
+AllowAllConstructorInitializersOnNextLine: true   # 构造函数初始化列表允许全放下一行
+BinPackArguments: true                   # 允许将多个函数参数打包在同一行
+BinPackParameters: true                  # 允许将多个函数形参打包在同一行
+AlwaysBreakAfterReturnType: None         # 返回类型后不强制换行
+AlwaysBreakTemplateDeclarations: Yes     # 模板声明必须换行
+SpaceAfterTemplateKeyword: true          # template 关键字后加空格
+BreakBeforeConceptDeclarations: true     # 概念声明前换行
+RequiresClausePosition: OwnLine          # requires 子句单独成行
+
+## 7. 语句格式化规则
+IndentCaseLabels: true                   # case 标签缩进（相对 switch）
+AllowShortCaseLabelsOnASingleLine: false # 不允许短 case 标签放在单行
+AllowShortIfStatementsOnASingleLine: Never  # 绝不允许短 if 语句单行（必须有大括号）
+AllowShortLoopsOnASingleLine: false      # 不允许短循环放在单行
+AllowShortLambdasOnASingleLine: Inline   # 允许短 lambda 表达式单行（仅限内联情况）
+AllowShortBlocksOnASingleLine: Empty     # 允许空代码块放在单行
+BreakBeforeBinaryOperators: None         # 二元运算符前不换行
+BreakBeforeTernaryOperators: true        # 三元运算符的 ? 和 : 放在下一行
+
+## 8. 类与结构体格式化
+AccessModifierOffset: -1                 # 访问修饰符缩进偏移：-1 表示相对类体内缩
+EmptyLineBeforeAccessModifier: LogicalBlock  # 在逻辑块开始前添加空行
+BreakConstructorInitializers: BeforeColon  # 构造函数初始化列表在冒号前断行
+BreakInheritanceList: BeforeColon        # 继承列表在冒号前断行
+SpaceBeforeCtorInitializerColon: true    # 构造函数初始化列表冒号前加空格
+SpaceBeforeInheritanceColon: true        # 继承列表冒号前加空格
+
+## 9. 命名空间格式化
+CompactNamespaces: false                 # 不压缩连续命名空间声明
+FixNamespaceComments: true               # 自动修复命名空间结束注释（仅此一处）
+NamespaceIndentation: None               # 命名空间内容不额外缩进
+
+## 10. 指针与引用对齐
+PointerAlignment: Left                   # 指针符号 (*) 左对齐（类型后风格）
+DerivePointerAlignment: false            # 不自动推导对齐方式，强制使用 Left
+ReferenceAlignment: Left                 # 引用符号 (&) 左对齐（类型后风格）
+
+## 11. 空格规则详细设置
+SpaceBeforeParens: ControlStatements    # 仅控制语句的括号前加空格
+SpaceBeforeAssignmentOperators: true     # 赋值运算符前后加空格
+SpaceBeforeRangeBasedForLoopColon: true  # 基于范围的 for 循环冒号前加空格
+SpaceBeforeSquareBrackets: false         # 方括号前不加空格
+SpaceInEmptyParentheses: false           # 空括号内不加空格
+SpaceInEmptyBlock: false                 # 空代码块内不加空格
+SpacesInParentheses: false               # 括号内不加空格
+SpacesInAngles: false                    # 尖括号内不加空格
+SpacesInSquareBrackets: false            # 方括号内不加空格
+SpacesInCStyleCastParentheses: false     # C 风格转型括号内不加空格
+SpaceAfterCStyleCast: false              # C 风格转型后不加空格
+SpaceAfterLogicalNot: false              # 逻辑非运算符后不加空格
+
+## 12. 注释格式化
+ReflowComments: false                   # 不重新折行注释（保持原样）
+SpacesBeforeTrailingComments: 2          # 行尾注释前加 2 个空格
+CommentPragmas: '^/*'                    # 匹配以 /* 开头的注释段落
+
+## 13. 预处理器与头文件包含
+IndentPPDirectives: None                 # 预处理指令不特殊缩进
+IncludeBlocks: Preserve                  # 保持 include 分组原样
+SortIncludes: false                      # 不对 include 指令排序（如需排序改为 true）
+IncludeCategories:                       # include 分类优先级（排序时使用）
+  - Regex: '^<.*\.h>'                    # 系统头文件（.h 后缀）优先级 1
+    Priority: 1
+  - Regex: '^<.*'                        # 其他系统头文件优先级 2
+    Priority: 2
+  - Regex: '.*'                          # 用户头文件优先级 3
+    Priority: 3
+SortUsingDeclarations: false             # 不对 using 声明排序
+
+## 14. C++11/14 特性支持
+Cpp11BracedListStyle: true               # 使用 C++11 大括号初始化风格
+SpaceBeforeCpp11BracedList: false        # C++11 大括号列表前不加空格
+
+## 15. 空白行控制
+MaxEmptyLinesToKeep: 1                   # 最多保留 1 个连续空行
+KeepEmptyLinesAtTheStartOfBlocks: true   # 允许代码块开头有空行
+
+## 16. 配置验证命令
+# 使用以下命令验证配置是否有效：
+# clang-format -style=file -dump-config
+# 
+# 格式化文件：
+# clang-format -i -style=file your_file.cpp
+# 
+# 现代 C++ 特性说明：
+# - C++17: 结构化绑定、if constexpr 等由通用语句规则处理
+# - C++20: 概念由 RequiresClausePosition 控制
+# - C++23: 新特性沿用对应的语句/表达式规则
